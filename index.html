@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For Laiba❤️ from youhib</title>
+  <!-- Google Fonts + GSAP -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0b081a;
+      color: #fff;
+      overflow-x: hidden;
+      cursor: default;
+    }
+    /* Galaxy background */
+    #galaxy {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: radial-gradient(ellipse at 20% 50%, #1a0b2e, #0b081a 70%);
+      z-index: -2;
+    }
+    .stars, .aurora {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite alternate;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.2; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+    .aurora {
+      background: radial-gradient(circle at 70% 30%, rgba(255, 105, 180, 0.15), transparent 50%),
+                  radial-gradient(circle at 30% 70%, rgba(138, 43, 226, 0.15), transparent 50%);
+      filter: blur(60px);
+    }
+    /* Mouse glow */
+    #mouseGlow {
+      position: fixed;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 105, 180, 0.15), transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      transition: opacity 0.2s;
+    }
+    /* Loading screen */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #0b081a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 1.5s ease;
+    }
+    #loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .loader-heart {
+      font-size: 4rem;
+      animation: pulseHeart 1s infinite alternate;
+    }
+    @keyframes pulseHeart {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.3); }
+    }
+    .loader-text {
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin-top: 20px;
+      letter-spacing: 2px;
+      color: #ffb6c1;
+    }
+    .loader-bar {
+      width: 200px;
+      height: 4px;
+      background: #2a1a3a;
+      border-radius: 4px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+    .loader-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff4d6d, #ffb3c6);
+      border-radius: 4px;
+      transition: width 0.1s;
+    }
+
+    /* Glassmorphism card */
+    .glass {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    /* sections */
+    section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d6d, #ff1a4a);
+      border: none;
+      padding: 16px 48px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255, 26, 74, 0.3);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.2);
+      letter-spacing: 1px;
+    }
+    .btn-primary:hover {
+      transform: scale(1.04);
+      box-shadow: 0 15px 40px rgba(255, 26, 74, 0.5);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    /* Hero */
+    #hero {
+      text-align: center;
+      flex-direction: column;
+    }
+    #hero h1 {
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffb3c6, #ff4d6d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(255, 77, 109, 0.2);
+      letter-spacing: -1px;
+    }
+    #hero p {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #d4b8d4;
+      margin: 20px 0 40px;
+      max-width: 600px;
+    }
+
+    /* Story cards */
+    .story-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 28px 36px;
+      margin: 20px auto;
+      max-width: 700px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: #f0e0f0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transform: translateY(40px);
+      opacity: 0;
+      transition: all 0.6s ease;
+    }
+    .story-card.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Love Meter */
+    .meter-wrap {
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+    .meter-bar {
+      width: 100%;
+      height: 20px;
+      background: #2a1a3a;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .meter-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff4d6d, #ffb3c6);
+      border-radius: 30px;
+      transition: width 2s ease;
+    }
+
+    /* Gift box 3D */
+    .gift-box {
+      width: 180px;
+      height: 180px;
+      background: #ff4d6d;
+      margin: 30px auto;
+      border-radius: 20px 20px 8px 8px;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(255, 77, 109, 0.4);
+      cursor: pointer;
+      transition: transform 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      transform-style: preserve-3d;
+    }
+    .gift-box:hover { transform: rotateY(10deg) scale(1.03); }
+    .gift-lid {
+      position: absolute;
+      top: -30px;
+      width: 200px;
+      height: 40px;
+      background: #e63e5e;
+      border-radius: 12px 12px 0 0;
+      left: -10px;
+      box-shadow: 0 -6px 10px rgba(0,0,0,0.2);
+    }
+    .gift-contents {
+      display: none;
+      gap: 20px;
+      font-size: 2.8rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    .gift-contents.open { display: flex; }
+
+    /* Wheel */
+    .wheel-container {
+      position: relative;
+      width: 280px; height: 280px;
+      margin: 20px auto;
+    }
+    #wheelCanvas {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(255, 77, 109, 0.3);
+    }
+
+    /* Game */
+    .game-area {
+      width: 100%;
+      max-width: 500px;
+      height: 300px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 30px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      margin: 20px auto;
+    }
+    .falling-heart {
+      position: absolute;
+      font-size: 2.5rem;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.1s;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-60px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(320px) rotate(360deg); opacity: 0; }
+    }
+    /* Chat */
+    .chat-window {
+      max-width: 400px;
+      margin: 20px auto;
+      background: #1a1228;
+      border-radius: 24px;
+      padding: 16px;
+      border: 1px solid #2a1a3a;
+    }
+    .chat-msg {
+      padding: 8px 16px;
+      border-radius: 20px;
+      margin: 8px 0;
+      max-width: 80%;
+      font-size: 0.95rem;
+    }
+    .chat-me { background: #ff4d6d; align-self: flex-end; margin-left: auto; }
+    .chat-her { background: #2a1a3a; align-self: flex-start; }
+    .chat-typing { color: #b0a0b0; font-style: italic; }
+
+    /* Running NO button */
+    #noBtn {
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    /* Proposal final */
+    .proposal-final {
+      text-align: center;
+    }
+    .proposal-final h2 {
+      font-size: 4rem;
+      background: linear-gradient(135deg, #ffb3c6, #ff4d6d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Floating particles */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.8rem;
+      animation: floatUp 12s linear forwards;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.2) rotate(0deg); opacity: 0.7; }
+      100% { transform: translateY(-20vh) scale(1.2) rotate(720deg); opacity: 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .story-card { font-size: 1rem; padding: 20px; }
+      #hero h1 { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="galaxy"></div>
+<div class="stars" id="stars"></div>
+<div class="aurora"></div>
+<div id="mouseGlow"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-heart">❤️</div>
+  <div class="loader-text">Connecting to Laiba's Heart...</div>
+  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container" style="text-align:center;">
+    <h1>Dear Laiba ❤️</h1>
+    <p style="font-size:1.4rem; color:#d4b8d4;">Out of billions of people,<br>my heart somehow chose you.</p>
+    <button class="btn-primary" id="startJourney">Start Our Journey ❤️</button>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="container">
+    <div class="story-card" id="story1">"I don't know exactly when it happened..."</div>
+    <div class="story-card" id="story2">"One day you became my favorite notification."</div>
+    <div class="story-card" id="story3">"You became the reason I smiled more."</div>
+    <div class="story-card" id="story4">"Without realizing it..."</div>
+    <div class="story-card" id="story5">"You became special."</div>
+  </div>
+</section>
+
+<!-- TYPEWRITER -->
+<section id="letter">
+  <div class="container glass" style="padding:40px; max-width:700px; text-align:center;">
+    <h3 style="font-weight:300; color:#ffb6c1;">💌 A Letter for You</h3>
+    <div id="typewriterText" style="font-size:1.2rem; min-height:180px; margin:20px 0; line-height:1.8; color:#e0d0e0;"></div>
+    <p style="color:#b0a0b0;">— With Love ❤️</p>
+  </div>
+</section>
+
+<!-- LOVE METER -->
+<section id="meter">
+  <div class="container glass" style="padding:40px; max-width:600px; text-align:center;">
+    <h3>💞 Compatibility</h3>
+    <div class="meter-wrap">
+      <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+      <span id="meterPercent" style="font-size:2rem; font-weight:700; color:#ffb3c6;">0%</span>
+      <p style="margin-top:10px; color:#b0a0b0;" id="meterStatus">Hopelessly Interested ❤️😂</p>
+    </div>
+  </div>
+</section>
+
+<!-- TERMS -->
+<section id="terms">
+  <div class="container glass" style="padding:40px; max-width:600px;">
+    <h3 style="text-align:center;">📜 Terms & Conditions</h3>
+    <div style="display:grid; gap:10px; margin:20px 0;">
+      <label><input type="checkbox" class="termCheck"> ☑ I promise to share fries.</label>
+      <label><input type="checkbox" class="termCheck"> ☑ I promise to send memes.</label>
+      <label><input type="checkbox" class="termCheck"> ☑ I promise to always respect you.</label>
+      <label><input type="checkbox" class="termCheck"> ☑ I promise to annoy you forever.</label>
+      <label><input type="checkbox" class="termCheck"> ☑ Unlimited Good Morning texts.</label>
+    </div>
+    <button class="btn-primary" id="acceptTerms" style="width:100%;">Accept ❤️</button>
+    <div id="termsSuccess" style="display:none; margin-top:20px; color:#ffb3c6;">✅ Accepted! You're stuck with me 😂</div>
+  </div>
+</section>
+
+<!-- GIFT BOX -->
+<section id="gift">
+  <div class="container" style="text-align:center;">
+    <h3>🎁 A Gift for You</h3>
+    <div class="gift-box" id="giftBox">
+      <div class="gift-lid"></div>
+      🎁
+    </div>
+    <div class="gift-contents" id="giftContents">
+      <span>🌹</span><span>🍫</span><span>🧸</span><span>❤️</span>
+    </div>
+  </div>
+</section>
+
+<!-- REASONS COUNTER -->
+<section id="reasons">
+  <div class="container glass" style="padding:40px; max-width:500px; text-align:center;">
+    <h3>💖 Reasons I Like You</h3>
+    <div style="font-size:5rem; font-weight:900; color:#ffb3c6;" id="reasonCounter">1</div>
+    <p id="reasonMsg" style="color:#b0a0b0;">System Error: Too many reasons ❤️</p>
+  </div>
+</section>
+
+<!-- WHEEL -->
+<section id="wheelSec">
+  <div class="container glass" style="padding:40px; max-width:500px; text-align:center;">
+    <h3>🎡 Spin The Love Wheel</h3>
+    <div class="wheel-container"><canvas id="wheelCanvas" width="280" height="280"></canvas></div>
+    <button class="btn-primary" id="spinWheel">Spin!</button>
+    <p id="wheelResult" style="margin-top:16px; font-weight:600; color:#ffb6c1;"></p>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="gameSec">
+  <div class="container glass" style="padding:40px; max-width:500px; text-align:center;">
+    <h3>❤️ Catch The Heart</h3>
+    <p id="gameScore" style="color:#ffb6c1;">0 / 20</p>
+    <div class="game-area" id="gameArea"></div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section id="chatSec">
+  <div class="container glass" style="padding:40px; max-width:450px;">
+    <h3 style="text-align:center;">💬 Fake WhatsApp</h3>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-msg chat-me">Hi Laiba 😊</div>
+      <div class="chat-msg chat-her">Hello 😄</div>
+      <div class="chat-msg chat-me">Can I ask something?</div>
+      <div class="chat-msg chat-her">Sure ❤️</div>
+      <div class="chat-msg chat-me">There's something I've wanted to say...</div>
+      <div class="chat-msg chat-typing" id="typingIndicator">Typing...</div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdownSec">
+  <div class="container glass" style="padding:40px; max-width:400px; text-align:center;">
+    <h3>⏳ Time left to say YES...</h3>
+    <div style="font-size:3rem; font-weight:700; color:#ffb3c6;" id="countdownDisplay">10</div>
+    <p style="color:#b0a0b0;" id="countdownMsg">Right Now ❤️😂</p>
+  </div>
+</section>
+
+<!-- RUNNING NO -->
+<section id="proposalSec">
+  <div class="container glass" style="padding:50px 30px; max-width:500px; text-align:center;">
+    <h2 style="font-size:2.8rem; color:#ffb3c6;">Laiba ❤️</h2>
+    <p style="margin:20px 0; color:#d4b8d4;">You make my world brighter.<br>You make ordinary days magical.<br>I don't know what the future holds...<br>But I'd love to find out with you.</p>
+    <p style="font-size:1.6rem; font-weight:600; color:#ffb3c6;">Will You Be My Girlfriend?</p>
+    <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; margin-top:30px;">
+      <button class="btn-primary" id="yesBtn">YES ❤️</button>
+      <button class="btn-primary" id="noBtn" style="background:#444; box-shadow:none;">NO 😅</button>
+    </div>
+    <div id="noMessages" style="margin-top:16px; min-height:40px; color:#ffb6c1;"></div>
+  </div>
+</section>
+
+<!-- YES EXPLOSION -->
+<section id="finalExplosion" style="display:none; min-height:80vh;">
+  <div class="container" style="text-align:center;">
+    <h2 style="font-size:4rem;">🎉 Mission Successful ❤️</h2>
+    <p style="font-size:2rem;">Favorite Human Found 🏆</p>
+    <p style="font-size:1.5rem;">Initializing Forever...</p>
+    <div style="width:200px; height:6px; background:#2a1a3a; margin:20px auto; border-radius:6px; overflow:hidden;">
+      <div style="width:100%; height:100%; background:linear-gradient(90deg,#ff4d6d,#ffb3c6);" id="foreverBar"></div>
+    </div>
+    <p id="foreverText" style="color:#ffb6c1;">Loading Happiness... 100%</p>
+    <p style="margin-top:30px; font-size:1.2rem; color:#d4b8d4;">Dear Laiba,<br>This website may be full of jokes...<br>But my feelings are genuine.<br>Thank you for making my days brighter.<br>❤️</p>
+  </div>
+</section>
+
+<!-- END CREDITS -->
+<section id="credits" style="min-height:40vh; text-align:center; flex-direction:column;">
+  <div class="container">
+    <p style="font-size:1.8rem; color:#ffb6c1;">Made with ❤️</p>
+    <p style="font-size:2.5rem; font-weight:700; background:linear-gradient(135deg,#ffb3c6,#ff4d6d); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Especially for Laiba 🌸</p>
+    <p style="margin-top:30px; color:#b0a0b0;">The End?<br>No... This is only Chapter One.</p>
+  </div>
+</section>
+
+<script>
+  // ---------- LOADING ----------
+  let loadProgress = 0;
+  const loaderFill = document.getElementById('loaderFill');
+  const loader = document.getElementById('loader');
+  const interval = setInterval(() => {
+    loadProgress += Math.random() * 8 + 2;
+    if (loadProgress >= 100) { loadProgress = 100; clearInterval(interval); }
+    loaderFill.style.width = loadProgress + '%';
+    if (loadProgress >= 100) {
+      setTimeout(() => { loader.classList.add('hidden'); }, 600);
+    }
+  }, 200);
+
+  // ---------- STARS ----------
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.width = (Math.random() * 3 + 1) + 'px';
+    star.style.height = star.style.width;
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 5 + 's';
+    starsContainer.appendChild(star);
+  }
+
+  // ---------- MOUSE GLOW ----------
+  document.addEventListener('mousemove', (e) => {
+    const glow = document.getElementById('mouseGlow');
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // ---------- SCROLL TRIGGER (story cards) ----------
+  const storyCards = document.querySelectorAll('.story-card');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.3 });
+  storyCards.forEach(c => observer.observe(c));
+
+  // ---------- HERO SCROLL ----------
+  document.getElementById('startJourney').addEventListener('click', () => {
+    document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ---------- TYPEWRITER ----------
+  const letterText = `Thank you for being you.\nYou make ordinary moments feel special.\nTalking to you makes me smile.\nYou are beautiful inside and out.\nWith Love ❤️`;
+  const typewriterEl = document.getElementById('typewriterText');
+  let charIndex = 0;
+  function typeLetter() {
+    if (charIndex < letterText.length) {
+      typewriterEl.textContent += letterText[charIndex] === '\n' ? '\n' : letterText[charIndex];
+      charIndex++;
+      setTimeout(typeLetter, 50 + Math.random() * 40);
+    }
+  }
+  setTimeout(typeLetter, 800);
+
+  // ---------- LOVE METER ----------
+  let meterAnimated = false;
+  const meterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !meterAnimated) {
+        meterAnimated = true;
+        let percent = 0;
+        const fill = document.getElementById('meterFill');
+        const percentText = document.getElementById('meterPercent');
+        const interval = setInterval(() => {
+          percent += Math.random() * 3 + 1;
+          if (percent >= 100) { percent = 100; clearInterval(interval); }
+          fill.style.width = percent + '%';
+          percentText.textContent = Math.floor(percent) + '%';
+        }, 40);
+      }
+    });
+  }, { threshold: 0.5 });
+  meterObserver.observe(document.getElementById('meter'));
+
+  // ---------- TERMS ----------
+  document.getElementById('acceptTerms').addEventListener('click', () => {
+    const checks = document.querySelectorAll('.termCheck');
+    let allChecked = true;
+    checks.forEach(c => { if (!c.checked) allChecked = false; });
+    if (allChecked) {
+      document.getElementById('termsSuccess').style.display = 'block';
+      document.getElementById('termsSuccess').textContent = '✅ Accepted! You\'re stuck with me 😂❤️';
+      // confetti
+      for (let i=0; i<30; i++) spawnParticle('🎉');
+    } else {
+      alert('Please accept all terms 😅');
+    }
+  });
+
+  // ---------- GIFT BOX ----------
+  document.getElementById('giftBox').addEventListener('click', function() {
+    const contents = document.getElementById('giftContents');
+    if (contents.classList.contains('open')) {
+      contents.classList.remove('open');
+      this.innerHTML = '<div class="gift-lid"></div>🎁';
+    } else {
+      contents.classList.add('open');
+      this.innerHTML = '<div class="gift-lid" style="transform:rotateX(30deg);"></div>📦';
+      for (let i=0; i<40; i++) spawnParticle('🎉');
+    }
+  });
+
+  // ---------- REASONS COUNTER ----------
+  const reasonObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        let count = 1;
+        const counter = document.getElementById('reasonCounter');
+        const interval = setInterval(() => {
+          count += Math.floor(Math.random() * 30) + 5;
+          if (count >= 999) { count = 999; clearInterval(interval); counter.textContent = '999+'; document.getElementById('reasonMsg').textContent = 'System Error: Too many reasons ❤️'; }
+          else counter.textContent = count;
+        }, 30);
+      }
+    });
+  }, { threshold: 0.4 });
+  reasonObserver.observe(document.getElementById('reasons'));
+
+  // ---------- SPIN WHEEL ----------
+  const wheelCanvas = document.getElementById('wheelCanvas');
+  const ctx = wheelCanvas.getContext('2d');
+  const segments = ['Pizza Date 🍕', 'Movie Night 🎬', 'Flowers 🌹', 'Unlimited Memes 😂', 'Future Adventures ✈️', 'Soulmate ❤️'];
+  const colors = ['#ff4d6d', '#ff8c9e', '#ffb3c6', '#d4a0d4', '#b080b0', '#ff6b8a'];
+  let spinAngle = 0;
+  function drawWheel() {
+    const c = 140, r = 130;
+    ctx.clearRect(0,0,280,280);
+    segments.forEach((s, i) => {
+      const angle = (i / segments.length) * 2 * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(c, c);
+      ctx.arc(c, c, r, angle, angle + 2*Math.PI/segments.length);
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.fill();
+      ctx.strokeStyle = '#1a0b2e';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.save();
+      ctx.translate(c, c);
+      ctx.rotate(angle + Math.PI/segments.length);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fff';
+      ctx.font = '12px Poppins';
+      ctx.fillText(s, 80, 6);
+      ctx.restore();
+    });
+  }
+  drawWheel();
+  document.getElementById('spinWheel').addEventListener('click', () => {
+    const spin = Math.random() * 10 + 8;
+    const resultIndex = Math.floor(Math.random() * segments.length);
+    const targetAngle = (resultIndex / segments.length) * 2 * Math.PI + spin * 2 * Math.PI;
+    spinAngle += targetAngle;
+    // animate canvas rotation (simplified)
+    let current = 0;
+    const total = targetAngle;
+    const step = total / 40;
+    const interval = setInterval(() => {
+      current += step;
+      if (current >= total) { current = total; clearInterval(interval); }
+      ctx.clearRect(0,0,280,280);
+      ctx.save();
+      ctx.translate(140,140);
+      ctx.rotate(current);
+      ctx.translate(-140,-140);
+      drawWheel();
+      ctx.restore();
+    }, 40);
+    setTimeout(() => {
+      document.getElementById('wheelResult').textContent = '🎉 ' + segments[resultIndex] + ' 🎉';
+      for (let i=0; i<20; i++) spawnParticle('✨');
+    }, 2000);
+  });
+
+  // ---------- GAME ----------
+  let heartsCaught = 0;
+  const gameArea = document.getElementById('gameArea');
+  const gameScore = document.getElementById('gameScore');
+  let gameActive = true;
+  function spawnHeart() {
+    if (!gameActive) return;
+    const heart = document.createElement('div');
+    heart.className = 'falling-heart';
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * 90 + '%';
+    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    heart.addEventListener('click', () => {
+      if (!gameActive) return;
+      heartsCaught++;
+      gameScore.textContent = heartsCaught + ' / 20';
+      heart.remove();
+      if (heartsCaught >= 20) {
+        gameActive = false;
+        gameScore.textContent = '🎉 You already stole mine ❤️';
+        for (let i=0; i<60; i++) spawnParticle('🎉');
+        document.querySelector('#gameSec .glass').style.border = '2px solid #ffb3c6';
+      }
+    });
+    gameArea.appendChild(heart);
+    setTimeout(() => { if (heart.parentNode) heart.remove(); }, 4000);
+  }
+  setInterval(spawnHeart, 700);
+  // initial hearts
+  for (let i=0; i<5; i++) setTimeout(spawnHeart, i*300);
+
+  // ---------- CHAT ----------
+  const chatMessages = [
+    { from: 'me', text: 'I like you more than pizza.' },
+    { from: 'her', text: '😳 really?' },
+    { from: 'me', text: 'And I\'m not joking.' },
+    { from: 'her', text: '🥺' },
+    { from: 'me', text: 'Will you be my girlfriend?' }
+  ];
+  let chatIndex = 0;
+  const typingIndicator = document.getElementById('typingIndicator');
+  function nextChat() {
+    if (chatIndex >= chatMessages.length) return;
+    const msg = chatMessages[chatIndex];
+    const div = document.createElement('div');
+    div.className = 'chat-msg ' + (msg.from === 'me' ? 'chat-me' : 'chat-her');
+    div.textContent = msg.text;
+    const chatWindow = document.getElementById('chatWindow');
+    chatWindow.insertBefore(div, typingIndicator);
+    chatIndex++;
+    if (chatIndex < chatMessages.length) {
+      typingIndicator.style.display = 'block';
+      setTimeout(() => { typingIndicator.style.display = 'none'; nextChat(); }, 1200);
+    } else {
+      typingIndicator.style.display = 'none';
+      const finalDiv = document.createElement('div');
+      finalDiv.className = 'chat-msg chat-her';
+      finalDiv.textContent = 'Yes ❤️';
+      chatWindow.appendChild(finalDiv);
+    }
+  }
+  setTimeout(nextChat, 1500);
+
+  // ---------- COUNTDOWN ----------
+  let countdown = 10;
+  const countdownDisplay = document.getElementById('countdownDisplay');
+  const countdownMsg = document.getElementById('countdownMsg');
+  const cdInterval = setInterval(() => {
+    countdown--;
+    if (countdown <= 0) {
+      clearInterval(cdInterval);
+      countdownDisplay.textContent = '0';
+      countdownMsg.textContent = 'Right Now ❤️😂';
+      countdownMsg.style.color = '#ffb3c6';
+    } else {
+      countdownDisplay.textContent = countdown;
+    }
+  }, 1000);
+
+  // ---------- RUNNING NO BUTTON ----------
+  const noBtn = document.getElementById('noBtn');
+  const noMessages = document.getElementById('noMessages');
+  const noMsgs = ['Nice Try 😂', 'Mission Failed', 'Error 404', 'NO button unavailable', 'Please think again 🥺', 'Battery 1%', 'Try Again 😂'];
+  let noIndex = 0;
+  noBtn.addEventListener('mouseenter', () => {
+    const rect = noBtn.getBoundingClientRect();
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+    noMessages.textContent = noMsgs[noIndex % noMsgs.length];
+    noIndex++;
+  });
+  noBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    noMessages.textContent = 'You can\'t say NO 😂❤️';
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = (Math.random() * (window.innerWidth - 120)) + 'px';
+    noBtn.style.top = (Math.random() * (window.innerHeight - 60)) + 'px';
+  });
+
+  // ---------- YES BUTTON ----------
+  document.getElementById('yesBtn').addEventListener('click', () => {
+    document.getElementById('proposalSec').style.display = 'none';
+    document.getElementById('finalExplosion').style.display = 'flex';
+    document.getElementById('finalExplosion').style.minHeight = '100vh';
+    // fireworks + confetti
+    for (let i=0; i<100; i++) {
+      setTimeout(() => spawnParticle(['🎉','❤️','✨','🎊','💖','🌟'][Math.floor(Math.random()*6)]), i*50);
+    }
+    // progress bar
+    let prog = 0;
+    const bar = document.getElementById('foreverBar');
+    const text = document.getElementById('foreverText');
+    const pInterval = setInterval(() => {
+      prog += Math.random() * 8 + 2;
+      if (prog >= 100) { prog = 100; clearInterval(pInterval); }
+      bar.style.width = prog + '%';
+      text.textContent = 'Loading Happiness... ' + Math.floor(prog) + '%';
+    }, 100);
+  });
+
+  // ---------- FLOATING PARTICLES (spawn) ----------
+  function spawnParticle(emoji) {
+    const el = document.createElement('div');
+    el.className = 'floating-particle';
+    el.textContent = emoji || '❤️';
+    el.style.left = Math.random() * 100 + '%';
+    el.style.fontSize = (Math.random() * 2 + 1.2) + 'rem';
+    el.style.animationDuration = (Math.random() * 10 + 8) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 13000);
+  }
+  // continuous sparkles
+  setInterval(() => { if (Math.random() > 0.6) spawnParticle('✨'); }, 300);
+
+  // ---------- EASTER EGG: type LAIBA ----------
+  let eggBuffer = '';
+  document.addEventListener('keydown', (e) => {
+    eggBuffer += e.key.toUpperCase();
+    if (eggBuffer.includes('LAIBA')) {
+      alert('🌸 "You are the prettiest notification I could ever receive. ❤️"');
+      eggBuffer = '';
+      for (let i=0; i<30; i++) spawnParticle('🌸');
+    }
+    if (eggBuffer.length > 10) eggBuffer = eggBuffer.slice(-5);
+  });
+
+  // hidden secret button (double click on hero)
+  document.getElementById('hero').addEventListener('dblclick', () => {
+    alert('Plot Twist: I liked you more than I planned. 😂❤️');
+  });
+
+  console.log('❤️ Laiba, this is for you!');
+</script>
+</body>
+</html>
